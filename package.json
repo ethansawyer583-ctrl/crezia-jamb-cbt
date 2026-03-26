@@ -1,0 +1,11 @@
+{
+  "name": "crezia-jamb-cbt",
+  "version": "1.0.0",
+  "description": "CREZIA JAMB CBT Simulator — Auto-builds with fresh questions weekly",
+  "scripts": {
+    "build": "node fetch-questions.js"
+  },
+  "engines": {
+    "node": "18"
+  }
+}

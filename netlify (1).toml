@@ -1,0 +1,22 @@
+# ============================================================
+# CREZIA JAMB CBT — Netlify Configuration
+# ============================================================
+
+[build]
+  # Run the question-fetching script before every deploy
+  command   = "node fetch-questions.js"
+  # Serve files from the dist folder (where the script writes to)
+  publish   = "dist"
+
+# ── Scheduled build: every Monday at 6:00 AM UTC ──
+# This rebuilds the site automatically every week with fresh questions.
+# You can change the schedule using cron syntax:
+#   "0 6 * * 1"  = Every Monday 6am
+#   "0 6 * * *"  = Every day 6am
+#   "0 0 1 * *"  = First of every month
+
+[[plugins]]
+  package = "@netlify/plugin-crons"
+
+  [plugins.inputs]
+    schedule = "0 6 * * 1"
